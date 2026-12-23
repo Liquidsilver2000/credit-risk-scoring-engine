@@ -1,0 +1,21 @@
+[project]
+name = "credit-risk-scoring-engine"
+version = "1.0.0"
+requires-python = ">=3.11,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+exclude = ["notebooks/.ipynb_checkpoints"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+"app.py" = ["N802"]
+"tests/*" = ["S101"]
